@@ -39,7 +39,7 @@ const getReputationManager = ({
     if (parsedArgs.safeMode) {
         return new ReputationManager(
             client,
-            parsedArgs.entryPoint,
+            parsedArgs.entryPoints[0],
             BigInt(parsedArgs.minStake),
             BigInt(parsedArgs.minUnstakeDelay),
             logger.child(
@@ -78,7 +78,7 @@ const getValidator = ({
         return new SafeValidator(
             client,
             senderManager,
-            parsedArgs.entryPoint,
+            parsedArgs.entryPoints[0],
             logger.child(
                 { module: "rpc" },
                 { level: parsedArgs.rpcLogLevel || parsedArgs.logLevel }
@@ -94,7 +94,7 @@ const getValidator = ({
     }
     return new UnsafeValidator(
         client,
-        parsedArgs.entryPoint,
+        parsedArgs.entryPoints[0],
         logger.child(
             { module: "rpc" },
             { level: parsedArgs.rpcLogLevel || parsedArgs.logLevel }
@@ -136,7 +136,7 @@ const getMempool = ({
         reputationManager,
         validator,
         client,
-        parsedArgs.entryPoint,
+        parsedArgs.entryPoints[0],
         parsedArgs.safeMode,
         logger.child(
             { module: "mempool" },
@@ -193,7 +193,7 @@ const getExecutor = ({
         walletClient,
         senderManager,
         reputationManager,
-        parsedArgs.entryPoint,
+        parsedArgs.entryPoints[0],
         logger.child(
             { module: "executor" },
             { level: parsedArgs.executorLogLevel || parsedArgs.logLevel }
@@ -235,7 +235,7 @@ const getExecutorManager = ({
         monitor,
         reputationManager,
         client,
-        parsedArgs.entryPoint,
+        parsedArgs.entryPoints[0],
         parsedArgs.pollingInterval,
         logger.child(
             { module: "executor" },
@@ -262,7 +262,7 @@ const getNonceQueuer = ({
     return new NonceQueuer(
         mempool,
         client,
-        parsedArgs.entryPoint,
+        parsedArgs.entryPoints[0],
         logger.child(
             { module: "nonce_queuer" },
             { level: parsedArgs.nonceQueuerLogLevel || parsedArgs.logLevel }
@@ -300,7 +300,7 @@ const getRpcHandler = ({
     gasPriceManager: GasPriceManager
 }) => {
     return new RpcHandler(
-        parsedArgs.entryPoint,
+        parsedArgs.entryPoints[0],
         client,
         validator,
         mempool,
